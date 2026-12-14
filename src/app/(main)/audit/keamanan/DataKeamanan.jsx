@@ -88,6 +88,36 @@ export default function DataKeamanan() {
             // minWidth: "400px",
         },
         {
+            key: "auto_lock",
+            title: "Auto-lock",
+            searchable: true,
+            filterable: true,
+        },
+        {
+            key: "akun_login",
+            title: "Akun Login",
+            searchable: true,
+            filterable: true,
+        },
+        {
+            key: "disk_enkripsi",
+            title: "Disk Enkripsi",
+            searchable: true,
+            filterable: true,
+        },
+        {
+            key: "kontrol_usb",
+            title: "Kontrol USB",
+            searchable: true,
+            filterable: true,
+        },
+        {
+            key: "soft_ilegal",
+            title: "Soft. Ilegal",
+            searchable: true,
+            filterable: true,
+        },
+        {
             key: "hasil",
             title: "Hasil",
             searchable: true,
