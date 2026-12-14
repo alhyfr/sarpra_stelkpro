@@ -118,8 +118,28 @@ export default function DataKeamanan() {
             filterable: true,
         },
         {
+            key: "status_keamanan",
+            title: "Status Keamanan",
+            searchable: true,
+            filterable: true,
+        },
+        {
+            key: "status_pemeriksaan",
+            title: "Status Pemeriksaan",
+            searchable: true,
+            filterable: true,
+            render: (value) => {
+                const labelMap = {
+                    proses: "Proses",
+                    menunggu_perbaikan: "Menunggu perbaikan",
+                    selesai: "Selesai",
+                };
+                return labelMap[value] || value || "-";
+            },
+        },
+        {
             key: "hasil",
-            title: "Hasil",
+            title: "Catatan",
             searchable: true,
             filterable: true,
             wrap: true,
