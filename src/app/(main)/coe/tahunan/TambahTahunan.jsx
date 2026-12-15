@@ -5,6 +5,8 @@ import ASelect from "@/components/ASelect";
 import ADatePicker from "@/components/ADatePicker";
 import Button from "@/components/Button";
 import { validateTahunanForm } from "@/app/utils/validator";
+import { friendlyApiError } from "@/app/utils/apiHelpers";
+import api from "@/app/utils/Api";
 import {
   NotebookText,
   Calendar,
@@ -107,6 +109,16 @@ export default function TambahTahunan({
     setShowErrors(false);
 
     try {
+      // Cek sesi/koneksi dulu jika form lama terbuka (hindari gagal gelap)
+      try {
+        await api.get("/current-user", { timeout: 15000 });
+      } catch (preflightError) {
+        if (preflightError?.response?.status === 401) {
+          throw preflightError;
+        }
+        // Network error di preflight: lanjut submit + retry di postTahunan
+      }
+
       const submitData = {
         kegiatan: form.kegiatan,
         tgl: form.tgl,
@@ -143,11 +155,8 @@ export default function TambahTahunan({
       if (onClose) onClose();
     } catch (error) {
       console.error("Error saving tahunan:", error);
-      const errorMessage =
-        error.response?.data?.message ||
-        error.message ||
-        "Terjadi kesalahan saat menyimpan data";
-      alert(errorMessage);
+      // Jangan reset form — user bisa kirim ulang tanpa isi ulang
+      alert(friendlyApiError(error));
     } finally {
       setLoading(false);
     }

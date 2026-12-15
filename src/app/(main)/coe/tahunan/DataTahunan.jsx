@@ -275,7 +275,7 @@ export default function DataTahunan() {
 
   const postTahunan = async (form) => {
     try {
-      let response;
+      const { withNetworkRetry } = await import("@/app/utils/apiHelpers");
       const config =
         form instanceof FormData
           ? {
@@ -284,31 +284,32 @@ export default function DataTahunan() {
               },
             }
           : {};
-      if (editingTahunan && editingTahunan.id) {
-        response = await api.put(
-          `/sp/coe/tahunan/${editingTahunan.id}`,
-          form,
-          config
-        );
-      } else {
-        response = await api.post("/sp/coe/tahunan", form, config);
-      }
-      if (response.data.status === "success") {
+
+      const response = await withNetworkRetry(async () => {
+        if (editingTahunan && editingTahunan.id) {
+          return api.put(`/sp/coe/tahunan/${editingTahunan.id}`, form, config);
+        }
+        return api.post("/sp/coe/tahunan", form, config);
+      });
+
+      if (response?.data?.status === "success") {
         getTahunan();
         setShowAddModal(false);
         setEditingTahunan(null);
         setIsEditMode(false);
         return response.data;
       }
+      throw new Error(
+        response?.data?.message || "Gagal menyimpan data tahunan"
+      );
     } catch (error) {
       console.error("Error saving tahunan:", error);
-      if (error.response?.data?.message) {
-        throw new Error(error.response.data.message);
-      } else if (error.message) {
-        throw error;
-      } else {
-        throw new Error("Terjadi kesalahan saat menyimpan data");
-      }
+      const { friendlyApiError } = await import("@/app/utils/apiHelpers");
+      const err = new Error(
+        friendlyApiError(error, "Terjadi kesalahan saat menyimpan data")
+      );
+      if (error.response?.data?.field) err.field = error.response.data.field;
+      throw err;
     }
   };
 
