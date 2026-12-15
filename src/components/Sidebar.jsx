@@ -160,6 +160,7 @@ const menuItems = [
       { title: 'Sumber Dana', href: '/settings/sumber', minLevel: LEVEL.SUPER_ADMIN },
       { title: 'Kategori Aset', href: '/settings/kategori', minLevel: LEVEL.SUPER_ADMIN },
       { title: 'Kategori IT', href: '/settings/kategori-it', minLevel: LEVEL.SUPER_ADMIN },
+      { title: 'Kode YPT', href: '/settings/kode-ypt', minLevel: LEVEL.SUPER_ADMIN },
     ]
   },
 ];

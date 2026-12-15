@@ -23,8 +23,10 @@ import {
   House,
   Barcode,
   Hash,
+  Wand2,
 } from "lucide-react";
 import { useAuth } from "@/app/context/AuthContext";
+import KodeYptModal from "./KodeYptModal";
 export default function TambahInv({
   onClose = null,
   onSuccess = null,
@@ -40,6 +42,7 @@ export default function TambahInv({
   getRuanganByGedung = null,
 }) {
   const { user } = useAuth();
+  const [showKodeYptModal, setShowKodeYptModal] = useState(false);
   const [formData, setFormData] = useState({
     kode: "",
     desc: "",
@@ -436,15 +439,29 @@ export default function TambahInv({
             Kode Identifikasi
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <AInput
-              id="kode_ypt"
-              icon={NotepadText}
-              name="kode_ypt"
-              label="Kode YPT"
-              placeholder="Masukkan Kode YPT"
-              value={formData.kode_ypt}
-              onChange={handleInputChange}
-            />
+            <div className="space-y-2">
+              <AInput
+                id="kode_ypt"
+                icon={NotepadText}
+                name="kode_ypt"
+                label="Kode YPT"
+                placeholder="Opsional — ketik atau susun dari master"
+                value={formData.kode_ypt}
+                onChange={handleInputChange}
+                helperText="Opsional, tapi jika diisi harus unik"
+                error={showErrors ? errors.kode_ypt : ""}
+              />
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={() => setShowKodeYptModal(true)}
+                className="w-full"
+              >
+                <Wand2 className="mr-1 h-4 w-4" />
+                Susun kode YPT
+              </Button>
+            </div>
             <AInput
               id="kode_sim"
               icon={NotepadText}
@@ -721,6 +738,17 @@ export default function TambahInv({
           </Button>
         </div>
       </form>
+
+      <KodeYptModal
+        show={showKodeYptModal}
+        onClose={() => setShowKodeYptModal(false)}
+        initialTahun={formData.tgl}
+        initialKode={formData.kode_ypt}
+        onApply={(kode) => {
+          setFormData((prev) => ({ ...prev, kode_ypt: kode }));
+          setShowKodeYptModal(false);
+        }}
+      />
     </div>
   );
 }
