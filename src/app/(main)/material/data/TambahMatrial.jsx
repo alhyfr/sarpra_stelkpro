@@ -127,7 +127,7 @@ export default function TambahMatrial({
       newErrors.kategori_id = "Kategori wajib dipilih";
     }
     if (!formData.stok_sekarang && formData.stok_sekarang !== "0") {
-      newErrors.stok_sekarang = "Stok sekarang wajib diisi";
+      newErrors.stok_sekarang = "Stok awal wajib diisi";
     }
     if (!formData.stok_minimal && formData.stok_minimal !== "0") {
       newErrors.stok_minimal = "Stok minimal wajib diisi";
@@ -264,8 +264,8 @@ export default function TambahMatrial({
             <AInput
               id="stok_sekarang"
               name="stok_sekarang"
-              label="STOK SEKARANG"
-              placeholder="Masukkan jumlah stok sekarang"
+              label={isEditMode ? "STOK SEKARANG" : "STOK AWAL"}
+              placeholder="Masukkan jumlah stok awal"
               type="number"
               min="0"
               step="1"
@@ -273,6 +273,12 @@ export default function TambahMatrial({
               onChange={handleInputChange}
               error={showErrors ? errors.stok_sekarang : ""}
               required
+              disabled={isEditMode}
+              helperText={
+                isEditMode
+                  ? "Stok berubah lewat Material Masuk dan pemakaian di sip-mon"
+                  : "Dicatat sebagai material masuk pertama"
+              }
             />
 
             {/* Stok Minimal */}

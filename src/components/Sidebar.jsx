@@ -125,6 +125,7 @@ const menuItems = [
     title: 'Material',
     icon: BrickWall,
     submenu: [
+      { title: 'data material', href: '/material/data' },
       { title: 'material masuk', href: '/material/masuk' },
       { title: 'laporan material keluar', href: '/material/keluar' },
       { title: 'stok gudang', href: '/material/stok' },

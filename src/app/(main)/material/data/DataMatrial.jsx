@@ -254,7 +254,7 @@ export default function DataMaterial() {
         if (bulkDeleteIds.length === 0) return
         setBulkDeleteLoading(true)
         try {
-            const deletePromises = bulkDeleteIds.map(id => api.delete(`/sp/material/${id}`))
+            const deletePromises = bulkDeleteIds.map(id => api.delete(`/sp/materials/${id}`))
             await Promise.all(deletePromises)
             getMaterial()
             setShowBulkDeleteModal(false)
@@ -343,7 +343,7 @@ export default function DataMaterial() {
                 itemsPerPageOptions={[5, 10, 25, 50]}
                 defaultItemsPerPage={10}
                 title="Data Material"
-                subtitle="Kelola data Material Masuk"
+                subtitle="Daftar material. Penambahan stok dicatat di menu Material Masuk."
                 serverSide={true}
                 onDataChange={handleDataChange}
                 currentPage={currentPage}
